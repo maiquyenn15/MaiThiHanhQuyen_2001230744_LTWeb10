@@ -1,0 +1,64 @@
+﻿@model List<LTWeb10.Models.tbl_SanPham>
+
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <h2 class="text-center">Danh sách sản phẩm</h2>
+    <hr />
+
+    <!-- Ô TÌM KIẾM -->
+    <form method="get" class="form-inline mb-4">
+        <div class="input-group">
+            <input type="text" name="search" class="form-control" placeholder="Nhập tên sản phẩm..."
+                   value="@ViewBag.Search" />
+            <span class="input-group-btn">
+                <button type="submit" class="btn btn-info">
+                    Tìm
+                </button>
+            </span>
+        </div>
+    </form>
+
+    <!-- DANH SÁCH SẢN PHẨM -->
+    <div class="row">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var sp in Model)
+            {
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="card h-100 text-center">
+                        <img src="@Url.Content("~/Content/Images/" + sp.HinhAnh)"
+                             class="card-img-top" style="height:200px; object-fit:cover;"
+                             alt="@sp.TenSP" />
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">@sp.TenSP</h5>
+                            <p class="card-text text-danger font-weight-bold">
+                                @String.Format("{0:#,##0}", sp.DonGia) VND
+                            </p>
+                            <a href="@Url.Action("ThemVaoGio", "GioHang", new { id = sp.MaSanPham })"
+                               class="btn btn-success mt-auto" onclick="return confirm('Đã thêm vào giỏ hàng!')">
+                                Chọn mua
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <p class="text-muted">Không tìm thấy sản phẩm nào.</p>
+            </div>
+        }
+    </div>
+
+    <!-- THÔNG BÁO ĐĂNG NHẬP & NÚT THOÁT -->
+    <div class="alert alert-info mt-4 text-center">
+        <strong>Chào @Session["TenKH"]!</strong>
+        Bạn đang xem danh sách sản phẩm.
+        @Html.ActionLink("Thoát", "DangXuat", "Home", new { @class = "btn btn-warning btn-sm" })
+    </div>
+</div>

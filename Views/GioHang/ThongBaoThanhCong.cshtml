@@ -1,0 +1,12 @@
+﻿@{
+    ViewBag.Title = "Đặt hàng thành công";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container text-center mt-5">
+    <div class="alert alert-success">
+        <h3>Đặt hàng thành công!</h3>
+        <p>@ViewBag.ThongBao</p>
+    </div>
+    <a href="@Url.Action("SanPham", "Home")" class="btn btn-primary">Tiếp tục mua sắm</a>
+</div>

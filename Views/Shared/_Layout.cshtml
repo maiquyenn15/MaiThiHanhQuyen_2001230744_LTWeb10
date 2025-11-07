@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <style>
+        .navbar-nav > li > a {
+            color: white !important;
+            text-decoration: none !important;
+            padding: 15px 20px !important;
+            font-weight: 500;
+        }
+
+            .navbar-nav > li > a:hover {
+                color: #5bc0de !important; /* Màu xanh dương nhạt */
+                background-color: rgba(255,255,255,0.1);
+            }
+
+        .navbar-nav > li.active > a {
+            color: #5bc0de !important;
+            background-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="nav navbar-nav">
+                    <li>@Html.ActionLink("Home", "Index", "Home", null, new { @class = "text-white" })</li>
+                    <li>@Html.ActionLink("About", "About", "Home", null, new { @class = "text-white" })</li>
+                    <li>@Html.ActionLink("Contact", "Contact", "Home", null, new { @class = "text-white" })</li>
+                    <li>@Html.ActionLink("Sản phẩm", "SanPham", "Home", null, new { @class = "text-white" })</li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    @if (Session["TenKH"] != null)
+                    {
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle text-white" data-toggle="dropdown">
+                                <span class="glyphicon glyphicon-shopping-cart"></span>
+                                Giỏ hàng
+                                <span class="badge badge-pill badge-danger">
+                                    @(Session["GioHang"] is List<LTWeb10.Models.GioHang> gh ? gh.Sum(g => g.SoLuong) : 0)
+                                </span>
+                            </a>
+                            <ul class="dropdown-menu" style="width:400px;">
+                                @if (Session["GioHang"] is List<LTWeb10.Models.GioHang> gioHang && gioHang.Any())
+                                {
+                                    foreach (var item in gioHang.Take(5))
+                                    {
+                                        <li class="p-2 border-bottom">
+                                            <div class="row">
+                                                <div class="col-xs-3">
+                                                    <img src="@Url.Content("~/Images/" + item.HinhAnh)" width="50" />
+                                                </div>
+                                                <div class="col-xs-9">
+                                                    <strong>@item.TenSP</strong><br />
+                                                    <small>@item.SoLuong x @String.Format("{0:#,##0}", item.DonGia)</small>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    }
+                                    <li class="text-center p-2">
+                                        <a href="@Url.Action("XemGioHang", "GioHang")" class="btn btn-sm btn-success">Xem giỏ hàng</a>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li class="text-center p-3">Giỏ hàng trống</li>
+                                }
+                            </ul>
+                        </li>
+                        <li><a href="#" class="text-white">Xin chào, <strong>@Session["TenKH"]</strong></a></li>
+                        <li>@Html.ActionLink("Đăng xuất", "DangXuat", "Home", null, new { @class = "text-white" })</li>
+                    }
+                    else
+                    {
+                        <li>@Html.ActionLink("Đăng nhập", "DangNhap", "Home", null, new { @class = "text-white" })</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
